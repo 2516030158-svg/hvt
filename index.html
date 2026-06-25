@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinh Hoa Ẩm Thực Việt Nam</title>
+    <style>
+        /* Reset cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f6f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Thanh điều hướng */
+        header {
+            background-color: #d32f2f;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffeb3b;
+        }
+
+        /* Banner chính */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1593453918093-8f308edb9e45?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+        }
+
+        /* Phần nội dung chính */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            font-size: 2rem;
+            color: #d32f2f;
+        }
+
+        /* Danh sách món ăn Grid */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .food-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-tag {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .food-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .food-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            height: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .btn-recipe {
+            display: inline-block;
+            background-color: #d32f2f;
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-recipe:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Chân trang */
+        footer {
+            background-color: #212121;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        /* Giao diện Mobile */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">🇻🇳 Ẩm Thực Việt</div>
+            <ul class="nav-links">
+                <li><a href="#">Trang Chủ</a></li>
+                <li><a href="#">Miền Bắc</a></li>
+                <li><a href="#">Miền Trung</a></li>
+                <li><a href="#">Miền Nam</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner chính -->
+    <section class="hero">
+        <h1>Hương Vị Việt Nam</h1>
+        <p>Khám phá bản đồ ẩm thực phong phú, tinh tế và đậm đà bản sắc dân tộc từ Bắc chí Nam.</p>
+    </section>
+
+    <!-- Khối nội dung món ăn -->
+    <main class="container">
+        <h2 class="section-title">Món Ngon Nổi Bật</h2>
+        
+        <div class="food-grid">
+            <!-- Món 1: Phở Bò -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=500&q=80" alt="Phở Bò" class="food-image">
+                <div class="food-info">
+                    <span class="food-tag">Miền Bắc</span>
+                    <h3 class="food-title">Phở Bò Hà Nội</h3>
+                    <p class="food-desc">Món ăn quốc hồn quốc túy với nước dùng thanh ngọt ninh từ xương ống, bánh phở mềm dẻo cùng những lát thịt bò tươi ngon.</p>
+                    <a href="#" class="btn-recipe">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Món 2: Bún Bò Huế -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80" alt="Bún Bò Huế" class="food-image">
+                <div class="food-info">
+                    <span class="food-tag" style="background-color: #9c27b0;">Miền Trung</span>
+                    <h3 class="food-title">Bún Bò Huế</h3>
+                    <p class="food-desc">Hương vị đậm đà, cay nồng đặc trưng của xứ Huế mộng mơ với mùi sả thơm phức, mắm ruốc đặc trưng và miếng giò heo béo ngậy.</p>
+                    <a href="#" class="btn-recipe">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <!-- Món 3: Cơm Tấm -->
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80" alt="Cơm Tấm" class="food-image">
+                <div class="food-info">
+                    <span class="food-tag" style="background-color: #4caf50;">Miền Nam</span>
+                    <h3 class="food-title">Cơm Tấm Sài Gòn</h3>
+                    <p class="food-desc">Món ăn sáng quen thuộc của người Sài Gòn gồm cơm tấm thơm nức ăn kèm sườn nướng mật ong, bì, chả và nước mắm chua ngọt kẹo kẹo.</p>
+                    <a href="#" class="btn-recipe">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>© 2026 Trang web Ẩm Thực Việt Nam. Thiết kế bởi Bạn.</p>
+    </footer>
+
+</body>
+</html>
